@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door Peninsula Winery &middot; Before vs After &middot; AG1 Consulting</title>
+<meta name="description" content="Door Peninsula Winery has 52 years of Door County winemaking in an 1868 schoolhouse and 300+ wine awards. AI search names Simon Creek and Lautenbach's first on Door County cherry wine queries. Audit + 90-day plan to capture the cherry-wine subscription funnel and the Door County visitor pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --burgundy: #5c1f2e;
+  --burgundy-deep: #3f1320;
+  --gold: #b89968;
+  --gold-deep: #94794d;
+  --cream: #f5ede2;
+  --bone: #ece1cf;
+  --forest: #2c4a3a;
+  --rose: #c87f5a;
+  --ink: #1c130f;
+  --ink-soft: #4a3a30;
+  --line: #d8c7ad;
+  --green: #4a7a3f;
+  --white: #ffffff;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--burgundy); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.topbar { background: var(--burgundy-deep); color: var(--cream); padding: 12px 0; font-size: 13px; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.topbar-tag { color: var(--gold); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
+
+.hero { padding: 110px 0 80px; background: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 5%; right: -10%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(184, 153, 104, 0.20), transparent 65%); filter: blur(60px); pointer-events: none; }
+.hero-grid { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+.eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-bottom: 26px; display: block; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 32px; color: var(--burgundy); }
+.hero h1 em { font-style: italic; color: var(--rose); }
+.hero p { color: var(--ink-soft); font-size: 19px; max-width: 780px; line-height: 1.55; }
+
+.section { padding: 90px 0; position: relative; }
+.section.alt { background: var(--bone); }
+.section.dark { background: var(--burgundy); color: var(--cream); }
+.section.dark .section-title { color: var(--gold); }
+.section.dark .section-sub { color: rgba(245, 237, 226, 0.78); }
+.section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.015em; line-height: 1.05; margin-bottom: 18px; color: var(--burgundy); }
+.section-title em { font-style: italic; color: var(--rose); }
+.section.dark .section-title em { color: var(--gold); }
+.section-sub { color: var(--ink-soft); font-size: 17px; margin-bottom: 56px; max-width: 760px; line-height: 1.6; }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.compare-card { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.compare-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 20px 56px rgba(92, 31, 46, 0.14); }
+.compare-label { padding: 16px 24px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; }
+.compare-label.current { background: rgba(122, 44, 44, 0.08); color: var(--burgundy); border-bottom: 1px solid rgba(122, 44, 44, 0.18); }
+.compare-label.new { background: rgba(184, 153, 104, 0.18); color: var(--gold-deep); border-bottom: 1px solid var(--gold); }
+.compare-preview { aspect-ratio: 16/10; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.compare-preview-content { position: relative; z-index: 2; text-align: center; padding: 32px; }
+.compare-preview-content h3 { font-family: var(--display); font-size: 40px; font-weight: 400; letter-spacing: 2px; }
+.compare-preview-content p { font-family: var(--serif); font-size: 16px; font-style: italic; margin-top: 12px; }
+.compare-preview.current-bg { background: linear-gradient(135deg, var(--bone), var(--cream)); }
+.compare-preview.current-bg .compare-preview-content h3 { color: var(--burgundy); }
+.compare-preview.current-bg .compare-preview-content p { color: var(--ink-soft); }
+.compare-preview.new-bg { background: linear-gradient(135deg, var(--gold), var(--burgundy) 60%, var(--burgundy-deep)); }
+.compare-preview.new-bg .compare-preview-content h3 { color: var(--cream); }
+.compare-preview.new-bg .compare-preview-content p { color: rgba(245, 237, 226, 0.88); }
+.compare-body { padding: 28px 32px; }
+.compare-body h4 { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 10px; color: var(--burgundy); }
+.compare-body p { color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
+.compare-body ul { list-style: none; margin-bottom: 24px; }
+.compare-body li { padding: 7px 0; font-size: 14px; color: var(--ink-soft); display: flex; align-items: flex-start; gap: 10px; }
+.compare-body li::before { font-size: 12px; margin-top: 2px; flex-shrink: 0; font-weight: 700; }
+.current li::before { content: '\2717'; color: var(--burgundy); }
+.new li::before { content: '\2713'; color: var(--green); }
+.compare-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.25s; }
+.cta-current { border: 2px solid var(--burgundy); color: var(--burgundy); }
+.cta-current:hover { background: var(--burgundy); color: var(--cream); }
+.cta-new { background: var(--burgundy); color: var(--cream); }
+.cta-new:hover { background: var(--gold); color: var(--burgundy-deep); }
+
+.bombshell-section { background: var(--burgundy); color: var(--cream); }
+.bombshell-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; }
+.bombshell-stat { font-family: var(--display); font-size: clamp(120px, 14vw, 220px); font-weight: 400; line-height: 0.9; color: var(--gold); letter-spacing: 2px; }
+.bombshell-stat-label { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245, 237, 226, 0.6); margin-top: 18px; font-weight: 600; }
+.bombshell-content h2 { font-family: var(--serif); font-size: clamp(34px, 4.2vw, 58px); font-weight: 600; line-height: 1.05; margin-bottom: 26px; color: var(--cream); }
+.bombshell-content h2 em { font-style: italic; color: var(--gold); }
+.bombshell-content p { color: rgba(245, 237, 226, 0.85); font-size: 17px; line-height: 1.7; margin-bottom: 16px; }
+.bombshell-content p strong { color: var(--cream); font-weight: 700; }
+.competitor-list { margin-top: 28px; padding: 22px 26px; background: rgba(184, 153, 104, 0.10); border-left: 2px solid var(--gold); border-radius: 2px; }
+.competitor-list-title { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; }
+.competitor-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; color: rgba(245, 237, 226, 0.78); border-bottom: 1px solid rgba(184, 153, 104, 0.12); }
+.competitor-row:last-child { border-bottom: none; }
+.competitor-row .rank { color: var(--gold); font-weight: 700; }
+
+.plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.plan-card { padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; transition: all 0.3s; position: relative; }
+.plan-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(92, 31, 46, 0.10); }
+.plan-num { font-family: var(--display); font-size: 14px; color: var(--rose); font-weight: 400; margin-bottom: 14px; display: block; letter-spacing: 2px; }
+.plan-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.15; margin-bottom: 12px; color: var(--burgundy); }
+.plan-card p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.plan-week { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-top: 18px; display: inline-block; }
+
+.scorecard { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); }
+.scorecard-header { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 22px 32px; background: var(--bone); border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--burgundy); }
+.scorecard-row { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 18px 32px; border-bottom: 1px solid var(--line); align-items: center; }
+.scorecard-row:last-child { border-bottom: none; }
+.scorecard-row:hover { background: var(--cream); }
+.scorecard-label { font-size: 15px; color: var(--burgundy); }
+.scorecard-cell { font-size: 14px; }
+.scorecard-cell.current { color: var(--burgundy); }
+.scorecard-cell.new { color: var(--green); font-weight: 700; }
+
+.cta-section { padding: 120px 0; text-align: center; background: var(--cream); }
+.cta-section h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 26px; line-height: 1.05; color: var(--burgundy); }
+.cta-section h2 em { font-style: italic; color: var(--rose); }
+.cta-section p { color: var(--ink-soft); font-size: 17px; margin-bottom: 40px; max-width: 620px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-button { display: inline-flex; align-items: center; gap: 8px; padding: 18px 36px; border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.25s; }
+.cta-button.primary { background: var(--burgundy); color: var(--cream); }
+.cta-button.primary:hover { background: var(--burgundy-deep); transform: translateY(-2px); }
+.cta-button.ghost { border: 2px solid var(--line); color: var(--burgundy); background: var(--white); }
+.cta-button.ghost:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+footer { padding: 32px 0; border-top: 1px solid var(--line); text-align: center; font-size: 12px; color: var(--ink-soft); background: var(--bone); }
+footer a { color: var(--burgundy); }
+
+@media (max-width: 1024px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .bombshell-grid { grid-template-columns: 1fr; gap: 32px; }
+  .plan-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .plan-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-tag">Search Audit Report &middot; Prepared by AG1 Consulting</span>
+    <span>For Bob &amp; Noreen Pollman</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <span class="eyebrow">Prepared for the Pollman Family &middot; AG1 Consulting</span>
+      <h1>52 years of Door County winemaking. The 1868 schoolhouse.<br>AI search names <em>Simon Creek first.</em></h1>
+      <p>Door Peninsula Winery has been pressing Montmorency cherries inside the same Carlsville schoolhouse since 1974. Three hundred wine awards. Door County Industry of the Year. The oldest winery on the peninsula by more than a decade. When ChatGPT, Perplexity, and Google AI Overviews are asked the buyer queries Door County tourists type tonight from a hotel room, Door Peninsula surfaces in 2 of 5. The other three answers go to Simon Creek, Lautenbach's Orchard Country, and Red Oak. The wine is real. The history is real. The structured data telling AI search the winery exists is not.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Door Peninsula Winery: <em>before vs after</em></h2>
+    <p class="section-sub">Same 1868 schoolhouse. Same Pollman family stewardship. Same 70+ wine catalog and same cherry varietals that built the brand. Two very different chances of being the winery a Door County visitor orders from after they get home.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label current">Today &middot; Live Site</div>
+        <div class="compare-preview current-bg">
+          <div class="compare-preview-content">
+            <h3>store.dcwine.com</h3>
+            <p>Currently live &middot; Click to view</p>
+          </div>
+        </div>
+        <div class="compare-body current">
+          <h4>What's there now</h4>
+          <p>The store sells (cart, 70+ wines, wine club in the nav, gift sets, Amazon listings). The AEO infrastructure that decides who wins the Door County cherry-wine buyer and the Wine Trail visitor is missing.</p>
+          <ul>
+            <li>Cited in 2 of 5 AI-search queries we ran (hyperlocal only, never on cherry-wine-shipped or Wisconsin-fruit-wine queries)</li>
+            <li>No dedicated /door-county-cherry-wine landing page (the flagship product, the brand's defining category)</li>
+            <li>No FAQPage, HowTo, or full Product schema with offers and AggregateRating</li>
+            <li>Wine Club has a navigation slot but no schema-marked conversion page with member benefits surfaced</li>
+            <li>No Door County tourist-gift pillar page despite 2M+ annual visitors driving past on Hwy 42</li>
+            <li>The 1868 schoolhouse heritage story is buried in About, not used as a structured-data authority asset</li>
+            <li>Competitors winning AI Overview citations: Simon Creek, Lautenbach's Orchard Country, Red Oak, Door 44, Stone's Throw</li>
+          </ul>
+          <a href="https://store.dcwine.com/" target="_blank" rel="noopener" class="compare-cta cta-current">View Live Site &rarr;</a>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-label new">Proposed &middot; Cherry-Wine Funnel + AEO Build</div>
+        <div class="compare-preview new-bg">
+          <div class="compare-preview-content">
+            <h3>The schoolhouse engine</h3>
+            <p>Click to explore the live demo &rarr;</p>
+          </div>
+        </div>
+        <div class="compare-body new">
+          <h4>What we'd ship</h4>
+          <p>An AEO-targeted cherry-wine and wine-club funnel plus the structural data that gets Door Peninsula cited in AI Overview answers about Door County wine, Wisconsin cherry wine, and the Door County Wine Trail. No store migration. Installs in less than 7 days.</p>
+          <ul>
+            <li>Dedicated /door-county-cherry-wine landing page with Sweet Cherry, Cranbernet, and Cherry Mimosa funnel</li>
+            <li>Full FAQPage + HowTo + Product schema with offers across the 70+ wine catalog</li>
+            <li>Door County visitor-gift pillar page (Destination Door County + Travel Wisconsin + Door County Trolley backlink targets)</li>
+            <li>1868 Schoolhouse authority page (52-year heritage story, schema-marked, Door County Industry of the Year 2009)</li>
+            <li>Wine Club conversion page with three-tier funnel and recurring-revenue schema</li>
+            <li>40-word answer blocks AI engines lift verbatim into Overview answers</li>
+            <li>Performance gate: cited in 4 of 5 AI queries by day 90, or work continues at no additional cost</li>
+          </ul>
+          <a href="../" class="compare-cta cta-new">Open the Demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bombshell-section">
+  <div class="container">
+    <div class="bombshell-grid">
+      <div>
+        <div class="bombshell-stat">2/5</div>
+        <div class="bombshell-stat-label">AI search citations for Door Peninsula across Door County wine + cherry-wine + Wine-Trail queries</div>
+      </div>
+      <div class="bombshell-content">
+        <h2>The Pollmans have stewarded the schoolhouse for 42 years.<br>AI search names <em>Simon Creek first</em> on cherry wine.</h2>
+        <p>We asked ChatGPT, Perplexity, and Google AI Overviews five buyer queries: best winery Door County Wisconsin, Door County cherry wine, Wisconsin fruit wine online, Door County wine tour stops, Sturgeon Bay winery. Door Peninsula surfaced in <strong>two of five</strong>, both on hyperlocal "best winery Door County" lists where it appears alongside the same five competitors.</p>
+        <p>The other three queries went to Simon Creek (Double Gold cherry wine), Lautenbach's Orchard Country (since 1955), and Red Oak. Smaller catalogs, shorter histories, no equivalent destination footprint. They are winning because their structured data tells AI engines they exist. <strong>The fix is not a rebuild. It is schema, a cherry-wine funnel, a wine-club conversion page, and a Door County visitor pillar.</strong></p>
+        <div class="competitor-list">
+          <div class="competitor-list-title">Who currently owns "Door County cherry wine" + "Wisconsin fruit wine online"</div>
+          <div class="competitor-row"><span>Simon Creek Vineyard &amp; Winery</span><span class="rank">#1</span></div>
+          <div class="competitor-row"><span>Lautenbach's Orchard Country (since 1955)</span><span class="rank">#2</span></div>
+          <div class="competitor-row"><span>Red Oak Winery</span><span class="rank">#3</span></div>
+          <div class="competitor-row"><span>Door 44 Winery</span><span class="rank">#4</span></div>
+          <div class="competitor-row"><span>Door Peninsula Winery</span><span class="rank">Tied #5</span></div>
+          <div class="competitor-row"><span>Harbor Ridge &middot; Stone's Throw &middot; Anchored Roots</span><span class="rank">Outside top 5</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="section-title">The <em>90-day</em> plan.</h2>
+    <p class="section-sub">Four phases. Cherry-wine funnel ships in less than 7 days. AEO infrastructure deploys in week two. Door County visitor-gift pillar and citation campaign follow. By day 90, Door Peninsula is cited in 4 of 5 buyer queries and ranking top three on Door County cherry-wine search.</p>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <span class="plan-num">Phase 01</span>
+        <h4>Cherry-Wine Funnel</h4>
+        <p>Dedicated /door-county-cherry-wine landing page with Sweet Cherry, Cranbernet, Cherry Mimosa hero, Pollman family schoolhouse story above the fold, gift-set checkout, and shipping-state clarity.</p>
+        <span class="plan-week">Week 1</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 02</span>
+        <h4>AEO Infrastructure</h4>
+        <p>FAQPage, HowTo, Product schema with offers deployed across 70+ wines. 40-word answer blocks on top 12 pages. Schoolhouse heritage page schema-marked. Search Console + Bing wired.</p>
+        <span class="plan-week">Week 2 to 3</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 03</span>
+        <h4>Visitor-Gift Pillar</h4>
+        <p>Door County visitor-gift page targeting Destination Door County, Travel Wisconsin, Door County Trolley, and Wine Trail backlinks. 2M+ annual Door County visitors, no current capture page.</p>
+        <span class="plan-week">Weeks 3 to 6</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 04</span>
+        <h4>Wine Club + Citations</h4>
+        <p>Three-tier Wine Club conversion page with recurring-revenue schema. Citation outreach to Wine Trail, Travel Wisconsin, Wisconsin food press, and Door County Pulse. Wine-Trail trolley schedule integration.</p>
+        <span class="plan-week">Weeks 4 to 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">The <em>scorecard.</em></h2>
+    <p class="section-sub">Every signal AI search and the Door County wine buyer check, the current store.dcwine.com graded against the 90-day rebuild.</p>
+
+    <div class="scorecard">
+      <div class="scorecard-header">
+        <div>Signal</div>
+        <div>Today</div>
+        <div>After plan</div>
+      </div>
+      <div class="scorecard-row"><div class="scorecard-label">FAQPage + HowTo + Product schema</div><div class="scorecard-cell current">&times; Light</div><div class="scorecard-cell new">&check; Full</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Dedicated /door-county-cherry-wine page</div><div class="scorecard-cell current">&times; SKU only</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">1868 Schoolhouse authority page</div><div class="scorecard-cell current">In About</div><div class="scorecard-cell new">&check; Pillar</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">"Door County cherry wine" ranking</div><div class="scorecard-cell current">Tied #5</div><div class="scorecard-cell new">Top 3 target</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">AI Overview citation rate (5 queries)</div><div class="scorecard-cell current">2 of 5</div><div class="scorecard-cell new">4 of 5</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Door County visitor-gift pillar page</div><div class="scorecard-cell current">&times; Missing</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Wine Club conversion page</div><div class="scorecard-cell current">Nav slot only</div><div class="scorecard-cell new">&check; Funnel</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Weddings &amp; events landing page</div><div class="scorecard-cell current">&times; Light</div><div class="scorecard-cell new">&check; Booking funnel</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">40-word answer blocks (AI lift)</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; 12+ pages</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Wine Trail + Travel WI citations</div><div class="scorecard-cell current">Directory only</div><div class="scorecard-cell new">8+ schema-cited</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Design tier</div><div class="scorecard-cell current">B</div><div class="scorecard-cell new">A+</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>The schoolhouse is real.<br>The Pollmans are real. The <em>search</em> isn't.</h2>
+    <p>Simon Creek and Lautenbach's are not winning on cherry wine craft. They are winning on schema, on a focused funnel, and on citation density. Let's fix that.</p>
+    <div class="cta-buttons">
+      <a href="mailto:info@andreicopy.net" class="cta-button primary">Book the Strategy Call &rarr;</a>
+      <a href="../" class="cta-button ghost">Open the Demo &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AG1 Consulting &middot; Andrei Givero &middot; info@andreicopy.net &middot; <a href="https://andrei170.github.io/ag1/">andrei170.github.io/ag1</a></span>
+</footer>
+
+</body>
+</html>

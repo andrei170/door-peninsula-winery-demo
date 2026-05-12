@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door Peninsula Winery &middot; Door County Cherry Wine, Fruit Wines &amp; Award-Winning Blends Since 1974</title>
+<meta name="description" content="Door Peninsula Winery has been making Door County cherry wine, fruit wines, and grape blends in an 1868 Carlsville schoolhouse since 1974. 300+ awards across 70+ wines. Pollman family stewardship since 1984. Shop online or visit the tasting room on State Hwy 42.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --burgundy: #5c1f2e;
+  --burgundy-deep: #3f1320;
+  --gold: #b89968;
+  --gold-deep: #94794d;
+  --cream: #f5ede2;
+  --bone: #ece1cf;
+  --forest: #2c4a3a;
+  --forest-deep: #1d3327;
+  --rose: #c87f5a;
+  --ink: #1c130f;
+  --ink-soft: #4a3a30;
+  --line: #d8c7ad;
+  --white: #ffffff;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.serif { font-family: var(--serif); }
+
+.topbar { background: var(--burgundy-deep); color: var(--cream); padding: 10px 0; font-size: 12px; text-align: center; letter-spacing: 0.04em; }
+.topbar strong { color: var(--gold); font-weight: 700; }
+
+header { position: sticky; top: 0; z-index: 50; background: var(--cream); padding: 16px 0; border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--burgundy); letter-spacing: -0.01em; line-height: 1; }
+.brand-mark { font-family: var(--display); font-size: 11px; color: var(--gold-deep); letter-spacing: 0.22em; margin-top: 4px; }
+.nav-links { display: flex; gap: 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.nav-links a { color: var(--ink); transition: color 0.2s; }
+.nav-links a:hover { color: var(--burgundy); }
+.cart-btn { background: var(--burgundy); color: var(--cream); padding: 11px 22px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--burgundy); transition: all 0.2s; }
+.cart-btn:hover { background: var(--burgundy-deep); border-color: var(--burgundy-deep); }
+@media (max-width: 960px) { .nav-links { display: none; } }
+
+.hero { padding: 100px 0 110px; background: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -10%; right: -8%; width: 720px; height: 720px; background: radial-gradient(circle, rgba(184, 153, 104, 0.22), transparent 65%); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -20%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(92, 31, 46, 0.10), transparent 60%); pointer-events: none; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+.eyebrow { font-family: var(--display); font-size: 13px; color: var(--gold-deep); letter-spacing: 0.28em; font-weight: 400; margin-bottom: 28px; display: inline-block; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.012em; color: var(--burgundy); margin-bottom: 26px; }
+.hero h1 em { font-style: italic; color: var(--rose); }
+.hero-sub { font-size: 19px; color: var(--ink-soft); margin-bottom: 36px; max-width: 580px; line-height: 1.6; }
+.hero-features { display: flex; gap: 22px; margin-bottom: 38px; flex-wrap: wrap; }
+.hero-feature { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--burgundy); letter-spacing: 0.04em; }
+.hero-feature::before { content: '\2713'; color: var(--gold-deep); font-weight: 700; font-size: 16px; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.cta-btn { padding: 16px 32px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px; border: 2px solid transparent; }
+.cta-primary { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+.cta-primary:hover { background: var(--burgundy-deep); border-color: var(--burgundy-deep); transform: translateY(-2px); }
+.cta-ghost { color: var(--burgundy); border-color: var(--burgundy); background: transparent; }
+.cta-ghost:hover { background: var(--burgundy); color: var(--cream); }
+
+.hero-vis { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--burgundy) 0%, var(--burgundy-deep) 70%, var(--ink) 100%); padding: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; box-shadow: 0 30px 70px rgba(92, 31, 46, 0.35); border: 1px solid var(--gold-deep); }
+.hero-vis::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(184, 153, 104, 0.4); pointer-events: none; }
+.hero-vis-eyebrow { font-family: var(--display); font-size: 12px; color: var(--gold); letter-spacing: 0.32em; margin-bottom: 24px; }
+.hero-vis-year { font-family: var(--display); font-size: 120px; font-weight: 400; color: var(--cream); line-height: 1; letter-spacing: 2px; }
+.hero-vis-rule { width: 60px; height: 1px; background: var(--gold); margin: 20px auto 18px; }
+.hero-vis-title { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); }
+.hero-vis-sub { font-size: 11px; letter-spacing: 0.28em; color: rgba(245, 237, 226, 0.7); text-transform: uppercase; margin-top: 30px; }
+
+.trust { background: var(--white); padding: 56px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+@media (max-width: 768px) { .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+.trust-item .num { font-family: var(--display); font-size: 56px; color: var(--burgundy); display: block; line-height: 1; letter-spacing: 1px; }
+.trust-item .lbl { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin-top: 12px; font-weight: 600; }
+
+section { padding: 100px 0; }
+.section-header { text-align: center; max-width: 760px; margin: 0 auto 64px; }
+.section-eyebrow { font-family: var(--display); font-size: 12px; color: var(--gold-deep); letter-spacing: 0.28em; margin-bottom: 18px; display: inline-block; }
+.section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; color: var(--burgundy); letter-spacing: -0.015em; margin-bottom: 18px; }
+.section-title em { font-style: italic; color: var(--rose); }
+.section-sub { font-size: 17px; color: var(--ink-soft); line-height: 1.65; }
+
+.wines { background: var(--cream); }
+.wine-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+@media (max-width: 1040px) { .wine-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .wine-grid { grid-template-columns: 1fr; } }
+.wine { background: var(--white); overflow: hidden; border: 1px solid var(--line); transition: all 0.3s; position: relative; }
+.wine:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 18px 44px rgba(92, 31, 46, 0.15); }
+.wine-vis { aspect-ratio: 4/5; position: relative; background: linear-gradient(160deg, var(--bone), var(--cream)); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.wine-bottle { width: 78px; height: 200px; background: linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy) 100%); position: relative; border-radius: 8px 8px 4px 4px; box-shadow: 0 14px 30px rgba(0,0,0,0.25); }
+.wine-bottle::before { content: ''; position: absolute; top: -34px; left: 50%; transform: translateX(-50%); width: 28px; height: 60px; background: linear-gradient(180deg, var(--burgundy-deep), var(--ink)); border-radius: 4px 4px 0 0; }
+.wine-bottle::after { content: ''; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 30px; height: 6px; background: var(--gold); border-radius: 2px; box-shadow: 0 30px 0 rgba(184, 153, 104, 0.3); }
+.wine-label-inset { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 64px; padding: 8px 4px; background: var(--cream); text-align: center; font-family: var(--serif); font-style: italic; font-size: 10px; color: var(--burgundy); line-height: 1.1; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+.wine-bottle.rose .wine-label-inset { color: var(--rose); }
+.wine-bottle.rose { background: linear-gradient(180deg, var(--rose) 0%, #a8624a 100%); }
+.wine-bottle.gold .wine-label-inset { color: var(--gold-deep); }
+.wine-bottle.gold { background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%); }
+.wine-bottle.forest { background: linear-gradient(180deg, var(--forest) 0%, var(--forest-deep) 100%); }
+.wine-tag { position: absolute; top: 14px; right: 14px; background: var(--burgundy); color: var(--cream); padding: 5px 11px; font-family: var(--display); font-size: 11px; letter-spacing: 0.2em; }
+.wine-tag.award { background: var(--gold); color: var(--burgundy-deep); }
+.wine-body { padding: 26px 26px 28px; }
+.wine-name { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; line-height: 1.2; }
+.wine-style { font-size: 12px; color: var(--gold-deep); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+.wine-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 18px; font-style: italic; font-family: var(--serif); }
+.wine-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 0; border-top: 1px solid var(--line); margin-bottom: 16px; }
+.wine-price { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--burgundy); }
+.wine-size { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+.wine-cta { display: block; text-align: center; padding: 12px; background: var(--burgundy); color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+.wine-cta:hover { background: var(--burgundy-deep); }
+
+.schoolhouse { background: var(--burgundy); color: var(--cream); position: relative; overflow: hidden; }
+.schoolhouse::before { content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: radial-gradient(circle at 70% 50%, rgba(184, 153, 104, 0.18), transparent 65%); pointer-events: none; }
+.schoolhouse-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .schoolhouse-grid { grid-template-columns: 1fr; gap: 40px; } }
+.schoolhouse-img { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--gold) 0%, var(--gold-deep) 70%, #6b5635 100%); padding: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.35); color: var(--burgundy-deep); position: relative; border: 1px solid var(--cream); }
+.schoolhouse-img::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(255,255,255,0.4); pointer-events: none; }
+.schoolhouse-yr { font-family: var(--display); font-size: 130px; line-height: 1; color: var(--burgundy-deep); letter-spacing: 2px; }
+.schoolhouse-img-rule { width: 60px; height: 1px; background: var(--burgundy-deep); margin: 22px auto; }
+.schoolhouse-img-title { font-family: var(--serif); font-size: 22px; font-style: italic; }
+.schoolhouse-img-sub { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 24px; opacity: 0.75; font-weight: 600; }
+.schoolhouse h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-bottom: 26px; color: var(--cream); letter-spacing: -0.015em; }
+.schoolhouse h2 em { color: var(--gold); font-style: italic; }
+.schoolhouse p { font-size: 17px; color: rgba(245, 237, 226, 0.85); margin-bottom: 18px; line-height: 1.7; }
+.schoolhouse-quote { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); padding: 28px 0; border-top: 1px solid rgba(184, 153, 104, 0.3); border-bottom: 1px solid rgba(184, 153, 104, 0.3); margin: 32px 0 22px; line-height: 1.4; }
+.schoolhouse-attrib { font-size: 13px; opacity: 0.7; letter-spacing: 0.06em; }
+
+.destination { background: var(--cream); }
+.dest-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+@media (max-width: 960px) { .dest-grid { grid-template-columns: 1fr; gap: 40px; } }
+.dest-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06; color: var(--burgundy); margin-bottom: 26px; letter-spacing: -0.015em; }
+.dest-content h2 em { font-style: italic; color: var(--rose); }
+.dest-content p { font-size: 17px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.7; }
+.dest-cards { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 30px; }
+.dest-card { padding: 24px 28px; background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--gold); }
+.dest-card h4 { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--burgundy); margin-bottom: 6px; }
+.dest-card p { font-size: 14px; color: var(--ink-soft); margin-bottom: 0; }
+.dest-visual { aspect-ratio: 1/1; background: linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 60%, var(--ink) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px; color: var(--cream); position: relative; box-shadow: 0 24px 60px rgba(44, 74, 58, 0.4); border: 1px solid var(--gold-deep); }
+.dest-visual::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(184, 153, 104, 0.3); pointer-events: none; }
+.dest-visual-eyebrow { font-family: var(--display); font-size: 12px; color: var(--gold); letter-spacing: 0.3em; margin-bottom: 22px; }
+.dest-visual-num { font-family: var(--display); font-size: 88px; line-height: 1; color: var(--gold); letter-spacing: 2px; }
+.dest-visual-rule { width: 56px; height: 1px; background: var(--gold); margin: 22px auto; }
+.dest-visual-text { font-family: var(--serif); font-style: italic; font-size: 19px; max-width: 280px; line-height: 1.4; }
+.dest-visual-sub { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 26px; opacity: 0.75; font-weight: 600; }
+
+.club { background: var(--burgundy-deep); color: var(--cream); position: relative; overflow: hidden; }
+.club::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 80%, rgba(184, 153, 104, 0.16), transparent 60%); pointer-events: none; }
+.club-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
+@media (max-width: 960px) { .club-grid { grid-template-columns: 1fr; gap: 40px; } }
+.club-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; color: var(--cream); margin-bottom: 26px; letter-spacing: -0.015em; }
+.club-content h2 em { color: var(--gold); font-style: italic; }
+.club-content p { font-size: 17px; color: rgba(245, 237, 226, 0.84); margin-bottom: 20px; line-height: 1.7; }
+.club-tiers { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.club-tier { padding: 26px 30px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(184, 153, 104, 0.3); transition: all 0.25s; }
+.club-tier:hover { border-color: var(--gold); background: rgba(255, 255, 255, 0.1); transform: translateX(6px); }
+.club-tier-name { font-family: var(--display); font-size: 13px; letter-spacing: 0.28em; color: var(--gold); margin-bottom: 8px; }
+.club-tier h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--cream); }
+.club-tier p { font-size: 14px; margin-bottom: 0; opacity: 0.78; }
+
+.weddings { background: var(--bone); }
+.wed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+@media (max-width: 960px) { .wed-grid { grid-template-columns: 1fr; } }
+.wed-card { padding: 40px 36px; background: var(--white); border-top: 3px solid var(--burgundy); transition: all 0.3s; }
+.wed-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(92, 31, 46, 0.12); }
+.wed-card-icon { font-family: var(--display); font-size: 16px; color: var(--gold-deep); letter-spacing: 0.24em; margin-bottom: 16px; }
+.wed-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--burgundy); margin-bottom: 12px; }
+.wed-card p { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+
+.wholesale { background: var(--cream); }
+.wholesale-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+@media (max-width: 960px) { .wholesale-grid { grid-template-columns: 1fr; gap: 36px; } }
+.wholesale-content h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.2vw, 48px); line-height: 1.1; color: var(--burgundy); margin-bottom: 22px; letter-spacing: -0.015em; }
+.wholesale-content h2 em { font-style: italic; color: var(--rose); }
+.wholesale-content p { font-size: 17px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.7; }
+.wholesale-list { list-style: none; margin: 26px 0 32px; }
+.wholesale-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); display: flex; align-items: center; gap: 12px; }
+.wholesale-list li::before { content: '\2014'; color: var(--gold-deep); font-weight: 700; }
+.wholesale-visual { padding: 48px 40px; background: var(--white); border: 1px solid var(--line); text-align: center; }
+.wholesale-visual h4 { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--burgundy); margin-bottom: 14px; }
+.wholesale-visual p { font-size: 14px; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.6; }
+.wholesale-stat { font-family: var(--display); font-size: 80px; color: var(--gold-deep); line-height: 1; letter-spacing: 2px; margin-bottom: 8px; }
+.wholesale-stat-lbl { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 28px; font-weight: 600; }
+.wholesale-cta { display: inline-block; padding: 14px 28px; background: var(--burgundy); color: var(--cream); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.25s; }
+.wholesale-cta:hover { background: var(--burgundy-deep); }
+
+.pairing { background: var(--white); }
+.pairing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+@media (max-width: 800px) { .pairing-grid { grid-template-columns: 1fr; } }
+.pairing-card { padding: 36px 38px; background: var(--cream); border-left: 3px solid var(--gold); }
+.pairing-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--burgundy); margin-bottom: 12px; }
+.pairing-card p { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+.pairing-card .with { font-family: var(--display); font-size: 12px; color: var(--gold-deep); letter-spacing: 0.24em; margin-bottom: 14px; display: block; }
+
+.reviews-sec { background: var(--bone); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+@media (max-width: 960px) { .reviews-grid { grid-template-columns: 1fr; } }
+.review { background: var(--white); padding: 36px 32px; border-top: 3px solid var(--gold); }
+.review-stars { color: var(--gold-deep); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+.review-quote { font-family: var(--serif); font-size: 18px; font-style: italic; color: var(--ink); margin-bottom: 20px; line-height: 1.5; }
+.review-author { font-size: 14px; color: var(--ink-soft); }
+.review-author strong { color: var(--burgundy); display: block; font-size: 14px; font-style: normal; font-weight: 700; }
+
+.faq-sec .faq-list { max-width: 880px; margin: 0 auto; }
+.faq { background: var(--white); border: 1px solid var(--line); padding: 30px 36px; margin-bottom: 16px; transition: border-color 0.2s; }
+.faq:hover { border-color: var(--gold); }
+.faq-q { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--burgundy); margin-bottom: 12px; }
+.faq-a { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+
+.newsletter { background: var(--burgundy); color: var(--cream); padding: 110px 0; text-align: center; }
+.newsletter h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin-bottom: 20px; letter-spacing: -0.015em; }
+.newsletter h2 em { font-style: italic; color: var(--gold); }
+.newsletter p { font-size: 17px; color: rgba(245, 237, 226, 0.86); max-width: 620px; margin: 0 auto 36px; line-height: 1.6; }
+.newsletter-form { max-width: 540px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; }
+.newsletter-form input { flex: 1; min-width: 200px; padding: 16px 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(184, 153, 104, 0.4); color: var(--cream); font-size: 14px; font-family: var(--sans); }
+.newsletter-form input::placeholder { color: rgba(245, 237, 226, 0.5); }
+.newsletter-form button { padding: 16px 28px; background: var(--gold); color: var(--burgundy-deep); border: none; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; font-family: var(--sans); }
+.newsletter-form button:hover { background: var(--cream); }
+.newsletter-fine { font-size: 12px; color: rgba(245, 237, 226, 0.6); margin-top: 20px; letter-spacing: 0.06em; }
+
+footer { background: var(--ink); color: rgba(245, 237, 226, 0.72); padding: 70px 0 28px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+@media (max-width: 960px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 560px) { .foot-grid { grid-template-columns: 1fr; } }
+footer h5 { color: var(--gold); font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; margin-bottom: 18px; font-weight: 400; }
+footer ul { list-style: none; }
+footer li { margin-bottom: 9px; font-size: 14px; line-height: 1.5; }
+footer a { color: rgba(245, 237, 226, 0.72); transition: color 0.2s; }
+footer a:hover { color: var(--gold); }
+.foot-brand { font-family: var(--serif); font-size: 28px; color: var(--cream); margin-bottom: 6px; font-weight: 700; letter-spacing: -0.01em; }
+.foot-est { font-family: var(--display); font-size: 12px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 18px; }
+.foot-desc { font-size: 14px; line-height: 1.7; max-width: 320px; }
+.foot-bottom { border-top: 1px solid rgba(184, 153, 104, 0.18); padding-top: 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; align-items: center; }
+.foot-disclaimer { background: rgba(92, 31, 46, 0.2); padding: 18px 22px; margin-bottom: 26px; border-left: 2px solid var(--gold); font-size: 12px; color: rgba(245, 237, 226, 0.66); line-height: 1.6; letter-spacing: 0.02em; }
+.foot-disclaimer strong { color: var(--gold); font-weight: 700; }
+
+@media (max-width: 720px) {
+  section { padding: 70px 0; }
+  .hero { padding: 70px 0 80px; }
+  .newsletter { padding: 80px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  Tasting room open daily 9am to 5pm year-round &middot; 5806 State Hwy 42, Carlsville, Door County &middot; <strong>Free shipping on cases of 12 in WI, IL, MN.</strong>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#" style="line-height: 1;">
+      <div class="brand">Door Peninsula <em style="font-style: italic; color: var(--rose);">Winery</em></div>
+      <div class="brand-mark">Carlsville &middot; Since 1974</div>
+    </a>
+    <nav class="nav-links">
+      <a href="#wines">Shop Wines</a>
+      <a href="#visit">Visit</a>
+      <a href="#story">Our Story</a>
+      <a href="#weddings">Weddings &amp; Events</a>
+      <a href="#wholesale">Wholesale</a>
+    </nav>
+    <a href="#cart" class="cart-btn">Cart</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">52 Years of Door County Winemaking</span>
+      <h1>Door County cherry wine. <em>The 1868 schoolhouse.</em> Wisconsin's oldest fruit winery.</h1>
+      <p class="hero-sub">Pressed from Montmorency cherries grown in Door County orchards since the early 1900s. Made in a former two-room Carlsville schoolhouse built in 1868. Stewarded by Bob and Noreen Pollman since 1984. 300+ awards across 70+ wines. Shop online or visit the tasting room ten miles north of Sturgeon Bay.</p>
+      <div class="hero-features">
+        <div class="hero-feature">Door County Montmorency cherries</div>
+        <div class="hero-feature">Pollman family stewardship since 1984</div>
+        <div class="hero-feature">Free tastings daily 9 to 5</div>
+        <div class="hero-feature">300+ wine awards</div>
+      </div>
+      <div class="hero-actions">
+        <a href="#wines" class="cta-btn cta-primary">Shop Cherry Wine &rarr;</a>
+        <a href="#visit" class="cta-btn cta-ghost">Plan Your Visit</a>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="hero-vis-eyebrow">EST. CARLSVILLE</div>
+      <div class="hero-vis-year">1974</div>
+      <div class="hero-vis-rule"></div>
+      <div class="hero-vis-title">in an 1868 schoolhouse</div>
+      <div class="hero-vis-sub">Door Peninsula &middot; Door County</div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <span class="num">52</span>
+      <div class="lbl">Years of Door County Winemaking</div>
+    </div>
+    <div class="trust-item">
+      <span class="num">70+</span>
+      <div class="lbl">Wines in the Catalog</div>
+    </div>
+    <div class="trust-item">
+      <span class="num">300+</span>
+      <div class="lbl">Wine Awards Won</div>
+    </div>
+    <div class="trust-item">
+      <span class="num">1868</span>
+      <div class="lbl">The Carlsville Schoolhouse</div>
+    </div>
+  </div>
+</section>
+
+<section id="wines" class="wines">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Signature Wines</span>
+      <h2 class="section-title">Cherry wine, fruit wines, and grape blends <em>made here.</em></h2>
+      <p class="section-sub">Door County winters are too cold for most conventional grape varieties. Mark Fehls and Tom Alberts solved that in 1974 by pressing what already grew here: Montmorency cherries, apples, and berries. The Pollmans expanded the range. Today, the catalog runs from sweet fruit wines to dry European-style grape blends, with the cherry varietals still leading the way.</p>
+    </div>
+
+    <div class="wine-grid">
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle">
+            <div class="wine-label-inset">Sweet Cherry</div>
+          </div>
+          <div class="wine-tag award">Original 1974</div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Sweet Cherry</div>
+          <div class="wine-style">Door County Montmorency &middot; Sweet</div>
+          <div class="wine-note">"One of the original four wines made when the schoolhouse doors opened in 1974. Bright tart-cherry color, soft finish, easy on a porch in July."</div>
+          <div class="wine-row">
+            <span class="wine-price">$13.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle">
+            <div class="wine-label-inset">Blackberry<br>Merlot</div>
+          </div>
+          <div class="wine-tag">Bestseller</div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Blackberry Merlot</div>
+          <div class="wine-style">Fruit-Grape Blend &middot; Semi-Sweet</div>
+          <div class="wine-note">"Northern Wisconsin blackberries blended with Merlot. The fruit-grape blend Door Peninsula made famous. Pairs with chocolate cake and a fire pit."</div>
+          <div class="wine-row">
+            <span class="wine-price">$13.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle rose">
+            <div class="wine-label-inset">Cranbernet</div>
+          </div>
+          <div class="wine-tag award">Award Winner</div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Cranbernet</div>
+          <div class="wine-style">Cranberry + Cabernet Sauvignon</div>
+          <div class="wine-note">"Wisconsin cranberries crossed with Cabernet Sauvignon. Tart, structured, holiday-table ready. Best-seller from October through New Year."</div>
+          <div class="wine-row">
+            <span class="wine-price">$14.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle rose">
+            <div class="wine-label-inset">Sunset<br>Splash</div>
+          </div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Sunset Splash</div>
+          <div class="wine-style">Peach Apricot Blend &middot; Sweet</div>
+          <div class="wine-note">"Peach and apricot, served chilled over ice. Built for the seven minutes the Door County sky turns pink over Green Bay water."</div>
+          <div class="wine-row">
+            <span class="wine-price">$13.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle">
+            <div class="wine-label-inset">Cherry<br>Mimosa</div>
+          </div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Cherry Mimosa</div>
+          <div class="wine-style">Door County Cherry &middot; Bubbles</div>
+          <div class="wine-note">"Sparkling cherry wine made for brunch. Three ingredients: Door County cherries, prosecco-style bubbles, no shortcuts."</div>
+          <div class="wine-row">
+            <span class="wine-price">$13.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle">
+            <div class="wine-label-inset">Blackberry</div>
+          </div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Blackberry</div>
+          <div class="wine-style">Wisconsin Blackberry &middot; Sweet</div>
+          <div class="wine-note">"Pure northern Wisconsin blackberries, no grape added. Deep purple, jammy nose, soft finish. The fruit wine purists keep ordering by the case."</div>
+          <div class="wine-row">
+            <span class="wine-price">$12.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle gold">
+            <div class="wine-label-inset">Apple<br>Riesling</div>
+          </div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">Apple Riesling</div>
+          <div class="wine-style">Wisconsin Apple + Riesling Grape</div>
+          <div class="wine-note">"Local Wisconsin apples blended with Riesling for a semi-sweet white that drinks like an orchard in autumn. Pairs with sharp cheddar."</div>
+          <div class="wine-row">
+            <span class="wine-price">$13.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Shop the Bottle</a>
+        </div>
+      </div>
+
+      <div class="wine">
+        <div class="wine-vis">
+          <div class="wine-bottle forest">
+            <div class="wine-label-inset">View All<br>70+</div>
+          </div>
+          <div class="wine-tag">Full Catalog</div>
+        </div>
+        <div class="wine-body">
+          <div class="wine-name">All 70+ Wines</div>
+          <div class="wine-style">Sweet, Semi-Sweet, Dry, Sparkling</div>
+          <div class="wine-note">"Plum, strawberry, raspberry, peach, cranberry, Niagara, Chardonel, Marechal Foch, and 60+ more. Sweet fruit wines, dry grape blends, sparkling cherries, and seasonal limited releases."</div>
+          <div class="wine-row">
+            <span class="wine-price">From $12.99</span>
+            <span class="wine-size">750ml</span>
+          </div>
+          <a href="https://store.dcwine.com/" class="wine-cta">Browse Full Catalog</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="schoolhouse">
+  <div class="container schoolhouse-grid">
+    <div class="schoolhouse-img">
+      <div class="schoolhouse-yr">1868</div>
+      <div class="schoolhouse-img-rule"></div>
+      <div class="schoolhouse-img-title">the schoolhouse</div>
+      <div class="schoolhouse-img-sub">Carlsville &middot; Door County</div>
+    </div>
+    <div>
+      <span class="section-eyebrow" style="color: var(--gold);">Our Story</span>
+      <h2>Two founders. A schoolhouse. <em>Forty-two years</em> of Pollman stewardship.</h2>
+      <p>Mark Fehls and Tom Alberts founded Door Peninsula Winery in 1974 inside a former two-room schoolhouse built in 1868. The building had served Carlsville children until it closed in 1963. The Victorian architecture, the bell tower, the thick basement walls thick enough to keep cellar temperatures stable year-round, all of it made a quiet kind of sense for fermenting fruit.</p>
+      <p>In 1984, Bob and Noreen Pollman bought the winery. They were not the founders. They were not vintners with European pedigrees. They were a Door County family who understood that the cherries already growing in the orchards down the road were the asset, and that the schoolhouse was the storyteller.</p>
+      <p>Forty-two years later the Pollmans still steward the operation. The catalog has grown from four wines to seventy-plus. Bob is the CEO. The schoolhouse still has its bell tower. The cherries still come from Door County orchards. Three hundred award medals hang on the wall, mostly silver and gold.</p>
+      <div class="schoolhouse-quote">"We did not invent Door County cherry wine. We are stewarding it. The orchards were here before us. The schoolhouse was here before us. Our job is to keep both of them open for the next generation."</div>
+      <p class="schoolhouse-attrib">- Bob Pollman, Owner since 1984 &middot; Door Peninsula Winery</p>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="destination">
+  <div class="container dest-grid">
+    <div class="dest-content">
+      <span class="section-eyebrow">Plan Your Visit</span>
+      <h2>The tasting room. <em>Open daily.</em> Free pours of every wine in the catalog.</h2>
+      <p>The tasting room sits in the original 1868 schoolhouse on State Hwy 42 in Carlsville, ten miles north of Sturgeon Bay. Open daily, 9 to 5, year-round. No reservation required.</p>
+      <p>Tastings are free. The flight changes seasonally but always includes the cherry. The Pollman family is usually around. If you ask, someone will take you down to the cellar where the schoolhouse basement walls keep things cool and where the oak barrels of grape wine quietly do their work.</p>
+      <div class="dest-cards">
+        <div class="dest-card">
+          <h4>Free Daily Tastings</h4>
+          <p>Every wine in the current catalog is available to sample. Flight changes seasonally. No reservation, no booking fee.</p>
+        </div>
+        <div class="dest-card">
+          <h4>Cellar Tours</h4>
+          <p>Guided tours of the 1868 schoolhouse basement and oak-barrel grape program. Ask at the counter.</p>
+        </div>
+        <div class="dest-card">
+          <h4>Wine Trail Stop</h4>
+          <p>Door Peninsula is the founding stop on the Door County Wine Trail. Door County Trolley wine tours stop here regularly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dest-visual">
+      <div class="dest-visual-eyebrow">DOOR COUNTY</div>
+      <div class="dest-visual-num">2M+</div>
+      <div class="dest-visual-rule"></div>
+      <div class="dest-visual-text">visitors a year drive Hwy 42 past the schoolhouse</div>
+      <div class="dest-visual-sub">Travel Wisconsin 2025</div>
+    </div>
+  </div>
+</section>
+
+<section class="club">
+  <div class="container club-grid">
+    <div class="club-content">
+      <span class="section-eyebrow" style="color: var(--gold);">The Wine Club</span>
+      <h2>Quarterly shipments. <em>Member-only releases.</em> Stay in Door County year-round.</h2>
+      <p>The Door Peninsula Wine Club ships curated boxes four times a year to members in WI, IL, MN, and selected reciprocal states. Each shipment includes a seasonal cherry release, two Pollman-selected favorites from the catalog, and one limited member-only wine never sold in the tasting room.</p>
+      <p>Members get tasting room discounts, early access to harvest releases, and an annual invitation to the cellar pickup weekend each October at the schoolhouse. [Wine Club pricing and full member benefits surfaced on the production page.]</p>
+      <div class="club-tiers">
+        <div class="club-tier">
+          <div class="club-tier-name">FRUIT FLIGHT</div>
+          <h4>3 bottles, quarterly</h4>
+          <p>Three Door County fruit wines per shipment. Cherry varietals always included. Best for sweet-wine drinkers and gift-givers.</p>
+        </div>
+        <div class="club-tier">
+          <div class="club-tier-name">CELLAR SELECT</div>
+          <h4>6 bottles, quarterly</h4>
+          <p>Mixed fruit + grape selection chosen by the Pollman family. Seasonal limited releases included. Best for collectors and serious drinkers.</p>
+        </div>
+        <div class="club-tier">
+          <div class="club-tier-name">SCHOOLHOUSE CIRCLE</div>
+          <h4>12 bottles, quarterly</h4>
+          <p>Full case program. Includes annual cellar pickup invitation, custom wine selections by request, and lifetime tasting room access for two.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="dest-visual" style="aspect-ratio: 1/1.15;">
+        <div class="dest-visual-eyebrow">CURRENT VINTAGE YEAR</div>
+        <div class="dest-visual-num">52</div>
+        <div class="dest-visual-rule"></div>
+        <div class="dest-visual-text">harvests since the schoolhouse doors first opened</div>
+        <div class="dest-visual-sub">Carlsville &middot; 1974 to 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="weddings" class="weddings">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Weddings &amp; Private Events</span>
+      <h2 class="section-title">The schoolhouse, <em>after hours.</em></h2>
+      <p class="section-sub">Door Peninsula hosts private events at the original 1868 schoolhouse and the adjacent gardens. Cellar dinners, rehearsal events, anniversary parties, corporate retreats, and private tastings. Full event team. [Production page lists current venue capacity, catering partners, and seasonal availability.]</p>
+    </div>
+
+    <div class="wed-grid">
+      <div class="wed-card">
+        <div class="wed-card-icon">CELLAR DINNERS</div>
+        <h4>Inside the 1868 schoolhouse</h4>
+        <p>Intimate seated dinners for up to 40 guests inside the original Carlsville schoolhouse. Wine paired course-by-course with local Door County kitchens. Booked seasonally.</p>
+      </div>
+      <div class="wed-card">
+        <div class="wed-card-icon">GARDEN EVENTS</div>
+        <h4>Outdoor receptions &amp; rehearsals</h4>
+        <p>Schoolhouse-adjacent garden space for warm-weather receptions, rehearsal dinners, and ceremony toasts. Tasting room and cellar tour are part of the experience.</p>
+      </div>
+      <div class="wed-card">
+        <div class="wed-card-icon">PRIVATE TASTINGS</div>
+        <h4>Bachelor &amp; corporate groups</h4>
+        <p>Guided private flights for groups of 8 to 24. Cherry wine masterclass, cellar tour, and Door County food pairings. Standard on Door County Trolley premier wine tour itineraries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wholesale" class="wholesale">
+  <div class="container wholesale-grid">
+    <div class="wholesale-content">
+      <span class="section-eyebrow">Wholesale &amp; Hospitality</span>
+      <h2>Door Peninsula on <em>every Door County wine list.</em></h2>
+      <p>Door Peninsula Winery wines are distributed across Wisconsin retail and on the wine lists of Door County restaurants, hotels, and bed-and-breakfasts. We handle direct hospitality accounts in WI, IL, and MN. For broader distribution, our wines are available via Wisconsin's licensed wholesale partners.</p>
+      <p>Restaurant operators, gift-shop buyers, and B&amp;B owners can request a wholesale catalog and current pricing direct from the winery. Custom labeled bottles available for hotel and corporate accounts at minimum 240-bottle orders.</p>
+      <ul class="wholesale-list">
+        <li>Restaurant by-the-bottle and by-the-glass programs</li>
+        <li>Door County hotel and B&amp;B in-room wine programs</li>
+        <li>Custom-label wines for hotels, country clubs, corporate gifting</li>
+        <li>Gift-shop retail across Door County and northern Wisconsin</li>
+        <li>Direct ship to WI, IL, MN, and reciprocal states by-the-case</li>
+      </ul>
+      <a href="mailto:info@dcwine.com" class="wholesale-cta">Request Wholesale Catalog &rarr;</a>
+    </div>
+    <div class="wholesale-visual">
+      <div class="wholesale-stat">$48M</div>
+      <div class="wholesale-stat-lbl">US Fruit-Wine Retail Market 2025</div>
+      <h4>The fruit-wine category is growing</h4>
+      <p>Cherry, blackberry, and blueberry wines are the fastest-growing segment of the US craft-wine market. Door County is its retail flagship destination. Restaurants and B&amp;Bs that list Door Peninsula on the wine card see a measurable lift in dessert-wine attach rate during cherry season.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pairing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Pairings &amp; Food</span>
+      <h2 class="section-title">What pairs <em>with what.</em></h2>
+      <p class="section-sub">Fruit wines and grape blends do not follow traditional sommelier rules. Here is the cheat sheet the tasting-room staff hand out at the counter, with apologies to the wine textbooks.</p>
+    </div>
+    <div class="pairing-grid">
+      <div class="pairing-card">
+        <span class="with">SWEET CHERRY WITH</span>
+        <h4>Renard's white cheddar curds</h4>
+        <p>Door County cheese, Door County wine, made twenty miles apart on the same highway. Sweet Cherry's tart-fruit acidity cuts through the cheese's milkfat. Cellar-pickup classic.</p>
+      </div>
+      <div class="pairing-card">
+        <span class="with">BLACKBERRY MERLOT WITH</span>
+        <h4>Dark chocolate or grilled venison</h4>
+        <p>The blackberry sweetens the Merlot tannins. Pairs equally well with a chocolate flourless cake and a charred backstrap. Holiday-table workhorse.</p>
+      </div>
+      <div class="pairing-card">
+        <span class="with">CRANBERNET WITH</span>
+        <h4>Thanksgiving turkey, cranberry sauce</h4>
+        <p>The cranberry doubles down on the table cranberry. The Cabernet structure stands up to the dressing and gravy. The reason this wine sells out every November.</p>
+      </div>
+      <div class="pairing-card">
+        <span class="with">APPLE RIESLING WITH</span>
+        <h4>Sharp cheddar or pork shoulder</h4>
+        <p>Riesling-style acidity with autumn-apple fruit. The classic pour-with-pork-roast wine. Door County orchard apples in the blend. Pairs with Renard's sharp cheddar wedge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-sec">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Tasting Room Reviews</span>
+      <h2 class="section-title">What visitors say.</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-quote">[Testimonial placeholder &middot; Tripadvisor / Yelp pull during production. 147+ Yelp reviews on file as of May 2026. Average rating verified before deploy.]</div>
+        <div class="review-author"><strong>[Verified visitor name]</strong>[City, state] &middot; Sweet Cherry flight</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-quote">[Testimonial placeholder &middot; Wine Club member quote. Replace before deploy. Surface a quote about cherry wine quality or the Pollman family hosting style.]</div>
+        <div class="review-author"><strong>[Wine Club member name]</strong>[Member since year] &middot; Cellar Select tier</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-quote">[Testimonial placeholder &middot; Wedding or private-event client. Replace before deploy. Surface a quote about the 1868 schoolhouse as an event venue.]</div>
+        <div class="review-author"><strong>[Verified event client]</strong>[Wedding / corporate] &middot; September 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Frequently Asked</span>
+      <h2 class="section-title">Everything visitors ask <em>before they drive up.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq">
+        <div class="faq-q">Is Door Peninsula really the oldest winery in Door County?</div>
+        <div class="faq-a">Yes. Door Peninsula opened in 1974 inside the 1868 Carlsville schoolhouse, the first commercial winery in Door County. Every other Door County winery (Simon Creek, Red Oak, Door 44, Harbor Ridge, Stone's Throw, Anchored Roots, Lautenbach's Orchard Country wine program) opened after Door Peninsula. The Pollman family bought the winery in 1984 and has stewarded it for 42 years.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Why does Door County grow cherries instead of grape vineyards?</div>
+        <div class="faq-a">Door County's climate is too cold for most conventional Vitis vinifera grape varieties (the wine-grape genus). What Door County does grow beautifully is Montmorency tart cherry, Wisconsin's heritage fruit crop since the early 1900s, plus apples and berries. Door Peninsula's founders pressed what already grew here. Today we make both fruit wines from local Montmorency cherries and grape wines from cold-hardy hybrid varieties (Marechal Foch, Chardonel, Niagara) plus reciprocal grape sourcing for our Cabernet, Merlot, and Riesling blends.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Can I ship Door Peninsula wine to my home state?</div>
+        <div class="faq-a">We ship direct to consumers in WI, IL, MN, and selected reciprocal-license states. Adult signature required on delivery. Free shipping on cases of 12 in our home shipping zone. For states outside our direct-ship coverage, our wines are available through Wisconsin's licensed wholesale partners and on Amazon for shelf-stable gift sets.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Do I need to book a tasting?</div>
+        <div class="faq-a">No. The tasting room is open daily 9am to 5pm year-round. Walk-ins welcome. Tastings are free. Private group tastings of 8 or more can be reserved in advance. Door County Trolley premier wine tour stops here regularly on its three-winery route; check Door County Trolley for current schedule.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Where exactly is the winery and how far is it from Sturgeon Bay?</div>
+        <div class="faq-a">Door Peninsula Winery is at 5806 State Hwy 42 in Carlsville, ten miles north of downtown Sturgeon Bay. Carlsville is the small community where Hwy 42 narrows on its way up the peninsula toward Egg Harbor and Fish Creek. Coordinates: 44.9389 N, 87.4583 W. Plenty of free parking. The schoolhouse is the building with the bell tower.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">What goes well with cherry wine?</div>
+        <div class="faq-a">Sweet Cherry pairs beautifully with sharp Wisconsin cheddar (try Renard's white cheddar), dark chocolate desserts, grilled pork, and aged duck. The cherry's natural acidity cuts cleanly through fatty foods. For a holiday pairing, Cranbernet (cranberry + Cabernet) is the wine for Thanksgiving turkey and dressing.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">Can I host a wedding or private event at the winery?</div>
+        <div class="faq-a">Yes. The 1868 schoolhouse and adjacent gardens are available for cellar dinners (up to 40 guests), garden receptions (larger capacity), rehearsal dinners, corporate retreats, and private group tastings. Booking is seasonal and competitive in summer; contact the events team for current availability and pricing.</div>
+      </div>
+      <div class="faq">
+        <div class="faq-q">How many awards has Door Peninsula won?</div>
+        <div class="faq-a">More than 300 wine awards across over 70 wines, including multiple Best in Category honors and double-gold medals for Sweet Cherry and Cranbernet. Door Peninsula also received the Door County Industry of the Year Award in 2009.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <h2>Cellar releases, wine club openings, <em>schoolhouse events.</em></h2>
+    <p>Sign up for occasional updates from the Pollman family. Seasonal release announcements, wine club membership openings, schoolhouse event invitations, and Door County visitor tips. No filler.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">Sign Me Up</button>
+    </form>
+    <div class="newsletter-fine">21+ only. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Door Peninsula Winery</div>
+        <div class="foot-est">CARLSVILLE &middot; EST 1974 &middot; SCHOOLHOUSE 1868</div>
+        <p class="foot-desc">Wisconsin's oldest fruit winery, making Door County cherry wine, fruit-grape blends, and award-winning grape wines in an 1868 Carlsville schoolhouse. Stewarded by the Pollman family since 1984.</p>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <ul>
+          <li>5806 State Hwy 42</li>
+          <li>Sturgeon Bay, WI 54235</li>
+          <li>(Carlsville)</li>
+          <li>800-551-5049</li>
+          <li>920-743-7431</li>
+          <li><br></li>
+          <li>Open daily 9 to 5</li>
+          <li>Year-round</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#wines">Cherry &amp; Fruit Wines</a></li>
+          <li><a href="#wines">Grape &amp; Blend Wines</a></li>
+          <li><a href="#club">Wine Club</a></li>
+          <li><a href="#wines">Gift Sets</a></li>
+          <li><a href="https://store.dcwine.com/">Full Catalog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>About</h5>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#story">The 1868 Schoolhouse</a></li>
+          <li><a href="#weddings">Weddings &amp; Events</a></li>
+          <li><a href="#wholesale">Wholesale</a></li>
+          <li><a href="#visit">Plan a Visit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-disclaimer">
+      <strong>21+ &middot;</strong> Door Peninsula Winery products contain alcohol and are sold only to adults of legal drinking age. By entering this site or purchasing wine, you confirm you are at least 21 years old. Please drink responsibly. We comply with TTB labeling and applicable state alcohol-beverage regulations. Direct-to-consumer shipping is restricted to states where Wisconsin direct shipping is permitted; valid ID required on delivery.
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 2026 Door Peninsula Winery &middot; All rights reserved. Pollman family stewardship since 1984.</div>
+      <div>Demo by AG1 Consulting &middot; andrei170.github.io/door-peninsula-winery-demo/</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
